@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Vida Ativa</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231659A2'/%3E%3Cpath d='M25 11h14v14h14v14H39v14H25V39H11V25h14z' fill='%23FFFFFF'/%3E%3Ctext x='32' y='35.5' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='900' font-size='13.5' fill='%231659A2' letter-spacing='0.6'%3ESUS%3C/text%3E%3C/svg%3E">
+<style>
+  @layer reset, tokens, base, layout, components;
+
+  @layer reset {
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; color-scheme: light; }
+  }
+
+  @layer tokens {
+    :root {
+      /* Tema 100% claro: superfícies limpas e luminosas inspiradas na saúde pública */
+      --papel: #F4F7FA;
+      --papel: oklch(0.972 0.006 245);
+      --superficie: #FFFFFF;
+      --superficie-suave: #EDF2F7;
+      --superficie-suave: oklch(0.955 0.01 245);
+
+      --tinta: #142233;
+      --tinta: oklch(0.24 0.032 250);
+      --tinta-media: #435468;
+      --tinta-media: oklch(0.44 0.028 250);
+      --tinta-suave: #627386;
+      --tinta-suave: oklch(0.55 0.022 250);
+
+      --azul-naval: #1659A2;
+      --azul-naval: oklch(0.46 0.125 252);
+      --azul-foco: #1D4ED8;
+      --azul-foco: oklch(0.48 0.16 258);
+      --azul-tinta: #E6F0FA;
+      --azul-tinta: oklch(0.948 0.024 248);
+
+      --verde-salvia: #157347;
+      --verde-salvia: oklch(0.49 0.115 154);
+      --verde-escuro: #0F5735;
+      --verde-escuro: oklch(0.41 0.095 154);
+      --verde-tinta: #E6F4EC;
+      --verde-tinta: oklch(0.954 0.028 154);
+
+      --ambar-escuro: #8C4A0E;
+      --ambar-escuro: oklch(0.48 0.11 58);
+      --alerta: #9E2A2B;
+      --alerta: oklch(0.47 0.15 25);
+      --alerta-tinta: #FCEEEE;
+      --alerta-tinta: oklch(0.955 0.022 25);
+
+      --borda: #D8E1EB;
+      --borda: oklch(0.90 0.012 245);
+      --borda-forte: #B9C7D6;
+      --borda-forte: oklch(0.82 0.018 245);
+
+      --raio-externo: 16px;
+      --raio-interno: 10px;
+      --sombra-painel: 0 1px 2px rgba(20, 34, 51, 0.04), 0 6px 18px rgba(20, 34, 51, 0.035);
+    }
+  }
+
+  @layer base {
+    ::selection {
+      background: var(--verde-tinta);
+      color: var(--verde-escuro);
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
+      line-height: 1.5;
+      color: var(--tinta);
+      background: var(--papel);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+      font-optical-sizing: auto;
+    }
+
+    input, select { user-select: text; font-variant-numeric: tabular-nums; }
+
+    :focus-visible {
+      outline: 3px solid var(--azul-foco);
+      outline-offset: 2px;
+    }
+  }
+
+  @layer layout {
+    .app {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    aside {
+      background: var(--superficie);
+      color: var(--tinta);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px 20px;
+      border-right: 1px solid var(--borda);
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 6px 20px;
+      border-bottom: 1px solid var(--borda);
+      margin-bottom: 16px;
+    }
+    .marca .icone-sus {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .marca h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--tinta);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .nav-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border: 1.5px solid transparent;
+      border-radius: var(--raio-interno);
+      background: transparent;
+      color: var(--tinta-media);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      text-align: left;
+      padding: 0 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-btn:active { background: var(--superficie-suave); }
+    .nav-btn.ativo {
+      background: var(--azul-tinta);
+      color: var(--azul-naval);
+      border-color: rgba(22, 89, 162, 0.22);
+      font-weight: 700;
+    }
+
+    main {
+      overflow-y: auto;
+      padding: 24px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: var(--borda-forte) transparent;
+    }
+
+    .conteudo {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .secao { display: none; }
+    .secao.ativa { display: block; }
+
+    .cabecalho {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cabecalho h2 {
+      font-size: clamp(1.55rem, 2vw + 0.8rem, 2.05rem);
+      color: var(--tinta);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    /* Grade assimétrica na aba IMC: esquerda medidas e resultado, direita faixas e configuração */
+    .painel-imc {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .coluna-pilha {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+  }
+
+  @layer components {
+    .cartao {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-externo);
+      padding: 22px 24px;
+      box-shadow: var(--sombra-painel);
+    }
+    .cartao + .cartao { margin-top: 18px; }
+    .coluna-pilha .cartao + .cartao { margin-top: 0; }
+
+    .cartao h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--azul-naval);
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+    }
+
+    .titulo-bloco {
+      font-size: 21px;
+      color: var(--tinta);
+      margin-bottom: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ---------- Formulários táteis ---------- */
+    .campos-duplos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .campo label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tinta);
+    }
+    input[type="number"], select {
+      min-height: 52px;
+      border: 1.5px solid var(--borda-forte);
+      border-radius: var(--raio-interno);
+      padding: 0 14px;
+      font: inherit;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--tinta);
+      background: var(--superficie);
+      width: 100%;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--azul-foco);
+      box-shadow: 0 0 0 3px var(--azul-tinta);
+    }
+
+    .btn {
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: var(--raio-interno);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--verde-salvia);
+      color: var(--superficie);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:active { background: var(--verde-escuro); }
+    .btn.largo-btn { width: 100%; }
+    .btn.azul { background: var(--azul-naval); }
+    .btn.azul:active { background: var(--tinta); }
+    .btn.contorno {
+      background: var(--superficie);
+      color: var(--azul-naval);
+      border: 1.5px solid var(--borda-forte);
+    }
+    .btn.contorno:active { background: var(--superficie-suave); }
+    .btn.pequeno { min-height: 48px; font-size: 17px; padding: 0 18px; }
+
+    .linha { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    .aviso {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--alerta-tinta);
+      border: 1px solid rgba(158, 42, 43, 0.25);
+      border-radius: var(--raio-interno);
+      color: var(--alerta);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .vazio {
+      color: var(--tinta-media);
+      font-size: 17px;
+      padding: 18px 0;
+      line-height: 1.5;
+    }
+
+    /* ---------- Resultado IMC ---------- */
+    .resultado-imc { padding: 2px 0; }
+    .imc-topo {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .valor-imc {
+      font-size: clamp(3.2rem, 4.5vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--tinta);
+      letter-spacing: -0.04em;
+    }
+    .classe {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--superficie);
+    }
+    .escala {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      margin: 20px 0 8px;
+      background: linear-gradient(90deg,
+        #3B76B8 0% 14%,
+        #17663D 14% 40%,
+        #8C4A0E 40% 60%,
+        #9E2A2B 60% 100%);
+    }
+    .marcador {
+      position: absolute;
+      top: -7px;
+      width: 6px;
+      height: 28px;
+      background: var(--tinta);
+      border: 1.5px solid var(--superficie);
+      border-radius: 3px;
+      transform: translateX(-50%);
+    }
+    .legenda-escala {
+      position: relative;
+      height: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tinta-suave);
+    }
+    .legenda-escala span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+    }
+    .legenda-escala span:first-child { left: 0; transform: none; }
+    .legenda-escala span:last-child { right: 0; left: auto; transform: none; }
+
+    /* ---------- Tabela de faixas do IMC ---------- */
+    table.faixas {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      user-select: text;
+    }
+    table.faixas tr + tr { border-top: 1px solid var(--borda); }
+    table.faixas td { padding: 9px 8px; }
+    table.faixas td:first-child {
+      font-weight: 700;
+      color: var(--tinta);
+      width: 44%;
+    }
+    table.faixas td:last-child { color: var(--tinta-media); }
+    table.faixas tr.faixa-ativa td {
+      background: var(--azul-tinta);
+      color: var(--azul-naval);
+      font-weight: 700;
+    }
+    table.faixas tr.faixa-ativa td:first-child {
+      box-shadow: inset 4px 0 0 var(--azul-naval);
+    }
+
+    .acoes-imc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .acoes-imc .btn.largo-btn {
+      flex: 1 1 200px;
+      width: auto;
+    }
+
+    /* ---------- Por onde começar ---------- */
+    .selecoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .resumo-msg {
+      background: var(--verde-tinta);
+      border-left: 4px solid var(--verde-salvia);
+      border-radius: 6px var(--raio-interno) var(--raio-interno) 6px;
+      padding: 16px 18px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--tinta);
+      max-width: 72ch;
+      user-select: text;
+    }
+    .resumo-msg strong {
+      color: var(--verde-escuro);
+      font-weight: 700;
+    }
+
+    .mudar-linha { margin-top: 16px; }
+
+    /* ---------- Tabelas de Metas, Treino e Alimentação ---------- */
+    .chips {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--borda);
+      font-size: 17px;
+      color: var(--tinta-media);
+    }
+    .chips b {
+      color: var(--tinta);
+      font-weight: 700;
+    }
+    .nota-treino {
+      margin-top: 14px;
+      color: var(--tinta-media);
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 75ch;
+    }
+
+    .tabela-wrap {
+      overflow-x: auto;
+      border-radius: var(--raio-interno);
+      border: 1.5px solid var(--borda-forte);
+      background: var(--superficie);
+    }
+    table.treino {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--superficie);
+      user-select: text;
+    }
+    table.treino th,
+    table.treino td {
+      border: 1px solid var(--borda-forte);
+    }
+    table.treino th {
+      background: var(--superficie-suave);
+      color: var(--tinta);
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    table.treino td {
+      padding: 14px 16px;
+      vertical-align: top;
+      font-size: 17px;
+    }
+    table.treino tr:first-child th { border-top: 0; }
+    table.treino tbody tr:last-child td { border-bottom: 0; }
+    table.treino tr th:first-child,
+    table.treino tr td:first-child { border-left: 0; }
+    table.treino tr th:last-child,
+    table.treino tr td:last-child { border-right: 0; }
+    table.treino tr:nth-child(even) td { background: #F8FAFC; }
+
+    table.treino td.meta-nome {
+      width: 210px;
+      font-weight: 800;
+      color: var(--tinta);
+      font-size: 18px;
+    }
+    table.treino td.meta-valor {
+      width: 190px;
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--azul-naval);
+    }
+    table.treino td.meta-valor.verde { color: var(--verde-salvia); }
+    table.treino td.dia {
+      width: 126px;
+      font-weight: 800;
+      color: var(--verde-salvia);
+      font-size: 18px;
+    }
+    .dia-check {
+      margin-top: 10px;
+      min-height: 44px;
+      width: 100%;
+      padding: 6px 10px;
+      border: 1.5px solid var(--borda-forte);
+      border-radius: 8px;
+      background: var(--superficie);
+      color: var(--tinta-media);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dia-check.feito {
+      background: var(--verde-tinta);
+      color: var(--verde-escuro);
+      border-color: var(--verde-salvia);
+    }
+    table.treino tr.dia-concluido td {
+      background: #F1F8F4;
+    }
+    table.treino td.refeicao {
+      width: 172px;
+      font-weight: 800;
+      color: var(--verde-salvia);
+      font-size: 18px;
+    }
+    table.treino td.foco {
+      width: 220px;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+    table.treino td.meta-ref {
+      width: 215px;
+      font-weight: 700;
+      color: var(--tinta);
+      line-height: 1.4;
+    }
+    table.treino td.meta-ref span {
+      display: block;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--tinta-media);
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--borda);
+    }
+    table.treino td.celula-lista {
+      padding: 0;
+    }
+    table.treino ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+    table.treino li {
+      line-height: 1.45;
+      padding: 12px 16px;
+    }
+    table.treino li + li {
+      border-top: 1px solid var(--borda);
+    }
+    table.treino li strong {
+      color: var(--tinta);
+      font-weight: 700;
+    }
+    table.treino li .series {
+      color: var(--verde-escuro);
+      background: var(--verde-tinta);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-left: 8px;
+      display: inline-block;
+    }
+
+    details { margin-top: 2px; }
+    details summary {
+      cursor: pointer;
+      color: var(--azul-foco);
+      font-weight: 600;
+      font-size: 15px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      list-style: none;
+      padding: 2px 6px 2px 0;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before { content: "+ "; font-weight: 700; margin-right: 4px; }
+    details[open] summary::before { content: "− "; }
+    details p {
+      color: var(--tinta-media);
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 6px 0 6px 14px;
+      margin-bottom: 4px;
+      border-left: 3px solid var(--verde-salvia);
+      max-width: 68ch;
+    }
+
+    /* ---------- Rodapé ---------- */
+    .rodape {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borda);
+      color: var(--tinta-suave);
+      font-size: 15px;
+      text-align: center;
+    }
+  }
+
+  /* ---------- Telas estreitas ou em retrato ---------- */
+  @media (max-width: 960px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    aside {
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      gap: 10px;
+      align-items: center;
+      border-right: 0;
+      border-bottom: 1px solid var(--borda);
+    }
+    .marca {
+      padding: 0 12px 0 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+    .nav-lista {
+      flex-direction: row;
+      gap: 8px;
+      flex: initial;
+    }
+    .nav-btn { min-height: 48px; font-size: 16px; padding: 0 14px; }
+    .painel-imc, .selecoes, .campos-duplos { grid-template-columns: 1fr; }
+    main { padding: 18px; }
+  }
+
+  /* ---------- Impressão e salvar em PDF ---------- */
+  @media print {
+    html, body {
+      height: auto;
+      overflow: visible;
+      background: #FFFFFF;
+    }
+    .app {
+      display: block;
+      height: auto;
+      width: auto;
+    }
+    aside,
+    .btn,
+    .dia-check,
+    .mudar-linha,
+    .acoes-imc,
+    .linha-acoes-print {
+      display: none !important;
+    }
+    main {
+      overflow: visible;
+      padding: 0;
+    }
+    .cartao {
+      box-shadow: none;
+      border: 1px solid #B9C7D6;
+      break-inside: avoid;
+      padding: 14px 16px;
+    }
+    .tabela-wrap {
+      overflow: visible;
+      border: 1px solid #B9C7D6;
+    }
+    table.treino {
+      min-width: 0;
+      width: 100%;
+    }
+    table.treino th,
+    table.treino td {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside>
+    <div class="marca">
+      <svg class="icone-sus" viewBox="0 0 64 64" width="48" height="48" role="img" aria-label="Símbolo do SUS">
+        <rect width="64" height="64" rx="14" fill="#1659A2"/>
+        <path d="M25 11h14v14h14v14H39v14H25V39H11V25h14z" fill="#FFFFFF"/>
+        <text x="32" y="35.5" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-weight="900" font-size="13.5" fill="#1659A2" letter-spacing="0.6">SUS</text>
+      </svg>
+      <h1>Vida Ativa</h1>
+    </div>
+
+    <nav class="nav-lista" aria-label="Menu principal">
+      <button type="button" class="nav-btn ativo" data-tab="imc" aria-current="page">IMC</button>
+      <button type="button" class="nav-btn" data-tab="exercicios">Exercícios</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="conteudo">
+
+      <!-- IMC + Por onde começar -->
+      <section class="secao ativa" id="sec-imc">
+        <div class="cabecalho">
+          <h2>Informe seu peso e sua altura</h2>
+        </div>
+
+        <div class="painel-imc">
+          <div class="coluna-pilha">
+            <div class="cartao">
+              <h3>Seus dados</h3>
+              <div class="campos-duplos">
+                <div class="campo">
+                  <label for="imcPeso">Peso em kg</label>
+                  <input type="number" id="imcPeso" inputmode="decimal" min="20" max="300" step="0.1" placeholder="Ex: 70">
+                </div>
+                <div class="campo">
+                  <label for="imcAltura">Altura em cm ou metros</label>
+                  <input type="number" id="imcAltura" inputmode="decimal" min="1" max="250" step="any" placeholder="Ex: 175 ou 1,75">
+                </div>
+              </div>
+              <div class="acoes-imc">
+                <button type="button" class="btn largo-btn" id="btnCalcIMC">Calcular IMC e metas</button>
+                <button type="button" class="btn contorno pequeno" id="btnLimpar">Limpar dados</button>
+              </div>
+              <p class="aviso" id="erroIMC" role="alert" hidden>Confira o peso e a altura. Informe o peso entre 20 e 300 kg e a altura entre 100 e 250 cm ou 1,00 e 2,50 m.</p>
+            </div>
+
+            <div class="cartao">
+              <h3>Seu resultado</h3>
+              <div class="resultado-imc" id="resIMC" aria-live="polite">
+                <div class="vazio">Preencha peso e altura acima para calcular seu IMC e suas metas do dia.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="coluna-pilha">
+            <div class="cartao" id="cartao-comecar">
+              <h3>Por onde começar</h3>
+              <div class="selecoes">
+                <div class="campo">
+                  <label for="resExp">Como está sua experiência?</label>
+                  <select id="resExp">
+                    <option value="nunca">Nunca treinei ou faz tempo</option>
+                    <option value="pouca">Já treinei um pouco</option>
+                    <option value="media">Treino há alguns meses</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="resObj">Qual é seu objetivo?</label>
+                  <select id="resObj">
+                    <option value="massa">Ganhar massa muscular</option>
+                    <option value="emagrecer">Emagrecer</option>
+                    <option value="saude">Ganhar saúde e disposição</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="resOnde">Onde você vai treinar?</label>
+                  <select id="resOnde">
+                    <option value="casa">Em casa</option>
+                    <option value="academia">Na academia</option>
+                  </select>
+                </div>
+              </div>
+              <div class="resumo-msg" id="resumoMsg" aria-live="polite"></div>
+              <div class="mudar-linha">
+                <button type="button" class="btn azul" id="btnVerTreino">Ver meu treino e alimentação</button>
+              </div>
+            </div>
+
+            <div class="cartao">
+              <h3>Faixas do IMC</h3>
+              <table class="faixas">
+                <tr data-faixa="abaixo"><td>Abaixo de 18,5</td><td>Abaixo do peso</td></tr>
+                <tr data-faixa="normal"><td>De 18,5 a 24,9</td><td>Peso normal</td></tr>
+                <tr data-faixa="sobrepeso"><td>De 25 a 29,9</td><td>Sobrepeso</td></tr>
+                <tr data-faixa="obesidade"><td>30 ou mais</td><td>Obesidade</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXERCÍCIOS E ALIMENTAÇÃO -->
+      <section class="secao" id="sec-exercicios">
+        <div class="cabecalho">
+          <h2>Seu treino e alimentação na semana</h2>
+        </div>
+        <div id="areaTreino"></div>
+      </section>
+
+    </div>
+
+    <footer class="rodape">
+      <span>Desenvolvido por Patricio, 3B</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  // ---------- Utilidades ----------
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  // Guarda na memória e, quando o navegador permite, também no armazenamento local.
+  // Se o armazenamento estiver bloqueado, o site continua funcionando até fechar a página.
+  const memoria = {};
+  const ler = (k, padrao) => {
+    if (k in memoria) return memoria[k];
+    try { const v = localStorage.getItem('vidaativa.' + k); if (v) return JSON.parse(v); } catch (e) { /* bloqueado */ }
+    return padrao;
+  };
+  const gravar = (k, v) => {
+    memoria[k] = v;
+    try { localStorage.setItem('vidaativa.' + k, JSON.stringify(v)); } catch (e) { /* bloqueado */ }
+  };
+  const hoje = () => new Date().toISOString().slice(0, 10);
+  const fmt = n => n.toFixed(1).replace('.', ',');
+  const numero = v => parseFloat(String(v).replace(',', '.'));
+
+  // ---------- Navegação ----------
+  function mostrar(aba) {
+    $$('.nav-btn').forEach(x => {
+      const ativo = x.dataset.tab === aba;
+      x.classList.toggle('ativo', ativo);
+      if (ativo) x.setAttribute('aria-current', 'page');
+      else x.removeAttribute('aria-current');
+    });
+    $$('.secao').forEach(s => s.classList.toggle('ativa', s.id === 'sec-' + aba));
+    if (aba === 'exercicios') desenharTreino();
+    document.querySelector('main').scrollTop = 0;
+  }
+  $$('.nav-btn').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.tab)));
+
+  // ---------- IMC ----------
+  function classificar(imc) {
+    if (imc < 18.5) return { nome: 'Abaixo do peso', cor: '#3B76B8', faixa: 'abaixo' };
+    if (imc < 25)   return { nome: 'Peso normal', cor: '#17663D', faixa: 'normal' };
+    if (imc < 30)   return { nome: 'Sobrepeso', cor: '#8C4A0E', faixa: 'sobrepeso' };
+    return { nome: 'Obesidade', cor: '#9E2A2B', faixa: 'obesidade' };
+  }
+
+  function destacarFaixaIMC(faixa) {
+    $$('table.faixas tr').forEach(tr => {
+      tr.classList.toggle('faixa-ativa', tr.dataset.faixa === faixa);
+    });
+  }
+
+  // Respostas sugeridas a partir do IMC
+  function sugestaoPorIMC(imc) {
+    if (imc < 18.5) return { exp: 'pouca', obj: 'massa' };
+    if (imc < 25)   return { exp: 'pouca', obj: 'saude' };
+    return { exp: 'nunca', obj: 'emagrecer' };
+  }
+
+  function mostrarResultadoIMC(imc) {
+    const c = classificar(imc);
+    const pos = Math.min(Math.max((imc - 15) / 25, 0), 1) * 100;
+    $('#resIMC').innerHTML = `
+      <div class="imc-topo">
+        <div class="valor-imc">${fmt(imc)}</div>
+        <span class="classe" style="background:${c.cor}">${c.nome}</span>
+      </div>
+      <div class="escala"><div class="marcador" style="left:${pos}%"></div></div>
+      <div class="legenda-escala">
+        <span>15</span>
+        <span style="left:14%">18,5</span>
+        <span style="left:40%">25</span>
+        <span style="left:60%">30</span>
+        <span>40</span>
+      </div>`;
+    destacarFaixaIMC(c.faixa);
+  }
+
+  function calcularIMC(vindoDoBotao) {
+    const peso = numero($('#imcPeso').value);
+    let altura = numero($('#imcAltura').value);
+    if (altura >= 1 && altura <= 2.5) {
+      altura = Math.round(altura * 100);
+      $('#imcAltura').value = altura;
+    }
+    const erro = $('#erroIMC');
+    if (!(peso >= 20 && peso <= 300) || !(altura >= 100 && altura <= 250)) {
+      erro.hidden = false;
+      return;
+    }
+    erro.hidden = true;
+    const m = altura / 100;
+    const imc = peso / (m * m);
+    gravar('imc', { imc, classe: classificar(imc).nome, peso, altura, data: hoje() });
+    mostrarResultadoIMC(imc);
+    if (vindoDoBotao) {
+      const s = sugestaoPorIMC(imc);
+      $('#resExp').value = s.exp;
+      $('#resObj').value = s.obj;
+      salvarRespostas();
+    }
+    atualizarResumo();
+  }
+  function limparDados() {
+    ['imc', 'respostas', 'treinosFeitos'].forEach(k => {
+      delete memoria[k];
+      try { localStorage.removeItem('vidaativa.' + k); } catch (e) { /* bloqueado */ }
+    });
+    $('#imcPeso').value = '';
+    $('#imcAltura').value = '';
+    $('#erroIMC').hidden = true;
+    $('#resIMC').innerHTML = '<div class="vazio">Preencha peso e altura acima para calcular seu IMC e suas metas do dia.</div>';
+    destacarFaixaIMC(null);
+    $('#resExp').value = 'nunca';
+    $('#resObj').value = 'massa';
+    $('#resOnde').value = 'casa';
+    atualizarResumo();
+    $('#imcPeso').focus();
+  }
+  $('#btnCalcIMC').addEventListener('click', () => calcularIMC(true));
+  $('#btnLimpar').addEventListener('click', limparDados);
+  ['#imcPeso', '#imcAltura'].forEach(id => $(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') calcularIMC(true);
+  }));
+
+  // ---------- Por onde começar e Nutrição ----------
+  const OBJETIVOS = { massa: 'ganhar massa muscular', emagrecer: 'emagrecer', saude: 'ganhar saúde e disposição' };
+  const LOCAIS = { casa: 'em casa', academia: 'na academia' };
+
+  function respostas() {
+    return { exp: $('#resExp').value, obj: $('#resObj').value, onde: $('#resOnde').value };
+  }
+  function salvarRespostas() { gravar('respostas', respostas()); }
+
+  // Calcula água, calorias e proteínas com base em peso, altura, IMC, objetivo e experiência
+  function calcularMetasNutricionais(imcDados, r) {
+    if (!imcDados || !imcDados.peso || !imcDados.altura) return null;
+    const peso = imcDados.peso;
+    const altura = imcDados.altura;
+    const m = altura / 100;
+    const imc = imcDados.imc || (peso / (m * m));
+
+    // Peso de referência ajustado pela altura quando o IMC sai da faixa normal
+    let pesoRef = peso;
+    if (imc > 25) {
+      const pesoIdealSup = 24.9 * m * m;
+      pesoRef = pesoIdealSup + (peso - pesoIdealSup) * 0.35;
+    } else if (imc < 18.5) {
+      const pesoIdealInf = 18.5 * m * m;
+      pesoRef = peso + (pesoIdealInf - peso) * 0.5;
+    }
+
+    // Água: base 35 ml por kg de peso real + ajuste pelo ritmo de treino e objetivo
+    let aguaMl = peso * 35;
+    if (r.exp === 'media') aguaMl += 300;
+    else if (r.exp === 'pouca') aguaMl += 150;
+    if (r.obj === 'massa') aguaMl += 250;
+    else if (r.obj === 'emagrecer') aguaMl += 150;
+    const aguaLitros = Math.min(Math.max(aguaMl / 1000, 1.8), 6.0);
+    const copos250 = Math.round((aguaLitros * 1000) / 250);
+
+    // Proteínas por kg do peso de referência segundo o objetivo e nível
+    const fatorProt = {
+      saude: r.exp === 'media' ? 1.7 : 1.6,
+      emagrecer: r.exp === 'media' ? 1.9 : 1.8,
+      massa: r.exp === 'media' ? 2.1 : 2.0
+    }[r.obj] || 1.6;
+    const proteinas = Math.round(pesoRef * fatorProt);
+
+    // Gasto energético base combinando peso de referência e estatura + fator de atividade
+    const gastoBase = (13.5 * pesoRef) + (4.5 * altura) + 180;
+    const fatorAtiv = r.exp === 'media' ? 1.38 : (r.exp === 'pouca' ? 1.28 : 1.2);
+    const manutencao = gastoBase * fatorAtiv;
+
+    // Ajuste calórico pelo objetivo: -15% para emagrecer, 100% para saúde, +15% para massa
+    const fatorObj = r.obj === 'emagrecer' ? 0.85 : (r.obj === 'massa' ? 1.15 : 1.0);
+    const calorias = Math.max(1200, Math.round((manutencao * fatorObj) / 10) * 10);
+
+    return {
+      aguaLitros,
+      copos250,
+      calorias,
+      proteinas,
+      fatorProt
+    };
+  }
+
+  function atualizarResumo() {
+    const imcSalvo = ler('imc', null);
+    const r = respostas();
+    let t = '';
+    if (imcSalvo) {
+      const metas = calcularMetasNutricionais(imcSalvo, r);
+      t += `Seu IMC é <strong>${fmt(imcSalvo.imc)}</strong>, na faixa de <strong>${classificar(imcSalvo.imc).nome.toLowerCase()}</strong>. `;
+      t += `Para <strong>${OBJETIVOS[r.obj]}</strong> treinando <strong>${LOCAIS[r.onde]}</strong>, `;
+      if (metas) {
+        t += `sua meta diária é de <strong>${fmt(metas.aguaLitros)} L de água</strong>, <strong>${metas.calorias} kcal</strong> e <strong>${metas.proteinas} g de proteínas</strong>.`;
+      }
+    } else {
+      t += `Para <strong>${OBJETIVOS[r.obj]}</strong>, preparamos seu treino <strong>${LOCAIS[r.onde]}</strong>. Informe seu peso e sua altura ao lado para calcular também água, calorias, proteínas e as refeições.`;
+    }
+    $('#resumoMsg').innerHTML = t;
+  }
+
+  ['#resExp', '#resObj', '#resOnde'].forEach(id => $(id).addEventListener('change', () => {
+    salvarRespostas();
+    atualizarResumo();
+  }));
+
+  $('#btnVerTreino').addEventListener('click', () => {
+    salvarRespostas();
+    mostrar('exercicios');
+  });
+
+  // ---------- Biblioteca de exercícios ----------
+  // Cada categoria tem 3 exercícios, do mais leve para o mais desafiador.
+  // Iniciante usa os dois primeiros. Intermediário usa o segundo e o terceiro.
+  const BIBLIOTECA = {
+    casa: {
+      Pernas: [
+        { n: 'Agachamento livre', s: '3 × 12', d: 'Pés na largura dos ombros. Desça até as coxas ficarem quase paralelas ao chão e suba devagar.' },
+        { n: 'Afundo', s: '3 × 10 em cada perna', d: 'Dê um passo à frente e desça o joelho de trás em direção ao chão. Volte à posição inicial.' },
+        { n: 'Agachamento búlgaro com cadeira', s: '4 × 8 em cada perna', d: 'Apoie o pé de trás numa cadeira e desça o corpo devagar com a perna da frente.' }
+      ],
+      Empurrar: [
+        { n: 'Flexão na parede', s: '3 × 10', d: 'Mãos na parede, na altura do ombro. Afaste o corpo da parede e volte, mantendo o corpo reto.' },
+        { n: 'Flexão com apoio nos joelhos', s: '3 × 10', d: 'Corpo reto da cabeça aos joelhos. Desça o peito devagar e suba.' },
+        { n: 'Flexão tradicional', s: '4 × 10', d: 'Corpo reto, desça até o peito quase tocar o chão e suba sem deixar o quadril cair.' }
+      ],
+      Puxar: [
+        { n: 'Remada com toalha na porta', s: '3 × 12', d: 'Prenda uma toalha na maçaneta, segure as pontas e puxe em direção ao corpo.' },
+        { n: 'Remada invertida na mesa', s: '3 × 8', d: 'Deitado sob uma mesa firme, segure a borda e puxe o peito até ela. Corpo reto.' },
+        { n: 'Remada invertida com pés numa cadeira', s: '4 × 8', d: 'Apoie os calcanhares numa cadeira para deixar o corpo mais reto e mais difícil.' }
+      ],
+      Core: [
+        { n: 'Abdominal supra', s: '3 × 12', d: 'Deitado, com os joelhos dobrados. Suba os ombros do chão usando o abdômen, sem puxar o pescoço.' },
+        { n: 'Prancha', s: '3 × 30 segundos', d: 'Antebraços e pontas dos pés apoiados. Corpo reto, sem deixar o quadril cair.' },
+        { n: 'Prancha lateral', s: '3 × 20 segundos em cada lado', d: 'Apoie um antebraço e a lateral do pé. Mantenha o corpo em linha reta.' }
+      ],
+      Cardio: [
+        { n: 'Caminhada leve', s: '20 minutos', d: 'Ritmo confortável, em que você consegue conversar sem dificuldade.' },
+        { n: 'Caminhada rápida', s: '25 minutos', d: 'Ritmo em que você fala, mas não consegue cantar.' },
+        { n: 'Subir e descer escada', s: '15 minutos', d: 'Ritmo constante. Não apoie o peso nos corrimãos.' }
+      ]
+    },
+    academia: {
+      Pernas: [
+        { n: 'Leg press', s: '3 × 12', d: 'Empurre a plataforma sem travar os joelhos. Peça ao instrutor para ajustar a carga na primeira vez.' },
+        { n: 'Cadeira extensora', s: '3 × 12', d: 'Estenda as pernas devagar e controle a descida.' },
+        { n: 'Agachamento livre com halteres', s: '4 × 10', d: 'Halteres nas mãos, pés na largura dos ombros. Desça mantendo as costas retas.' }
+      ],
+      Empurrar: [
+        { n: 'Supino na máquina', s: '3 × 12', d: 'Empurre as alças para frente sem travar os cotovelos.' },
+        { n: 'Supino com halteres', s: '3 × 10', d: 'Deitado no banco, empurre os halteres para cima e desça controlando.' },
+        { n: 'Supino inclinado com halteres', s: '4 × 10', d: 'Banco levemente inclinado. Empurre os halteres para cima sem tirar as costas do banco.' }
+      ],
+      Puxar: [
+        { n: 'Puxada na polia pela frente', s: '3 × 12', d: 'Puxe a barra até a altura do peito, com o tronco firme. Controle a volta.' },
+        { n: 'Remada na máquina', s: '3 × 10', d: 'Puxe a alça em direção à barriga, com as costas retas.' },
+        { n: 'Barra fixa', s: '4 × 6', d: 'Mãos na largura dos ombros. Suba até o queixo passar a barra. Se for difícil, use a puxada.' }
+      ],
+      Core: [
+        { n: 'Abdominal na máquina', s: '3 × 12', d: 'Sentado, flexione o tronco para baixo controlando o movimento.' },
+        { n: 'Prancha', s: '3 × 30 segundos', d: 'Antebraços e pontas dos pés apoiados. Corpo reto, sem deixar o quadril cair.' },
+        { n: 'Elevação de pernas no banco', s: '3 × 12', d: 'Deitado no banco, suba as pernas retas até a altura do quadril.' }
+      ],
+      Cardio: [
+        { n: 'Bicicleta ergométrica', s: '20 minutos', d: 'Ritmo leve, com a respiração controlada.' },
+        { n: 'Esteira em ritmo moderado', s: '25 minutos', d: 'Caminhada rápida, sem se apoiar no corrimão.' },
+        { n: 'Intervalado na esteira', s: '20 minutos', d: 'Alterne 1 minuto mais rápido e 2 minutos leves, repetindo até o fim.' }
+      ]
+    }
+  };
+
+  // Divisão de 5 dias por objetivo. "foco" é o que aparece na tabela.
+  const DIVISAO = {
+    massa: [
+      { foco: 'Peitoral e ombro', cats: ['Empurrar'] },
+      { foco: 'Dorsal e bíceps', cats: ['Puxar'] },
+      { foco: 'Quadríceps e posteriores', cats: ['Pernas'] },
+      { foco: 'Peitoral, tríceps e core', cats: ['Empurrar', 'Core'] },
+      { foco: 'Dorsal e quadríceps', cats: ['Puxar', 'Pernas'] }
+    ],
+    emagrecer: [
+      { foco: 'Pernas e cardio', cats: ['Pernas', 'Cardio'] },
+      { foco: 'Peitoral e core', cats: ['Empurrar', 'Core'] },
+      { foco: 'Cardio', cats: ['Cardio'] },
+      { foco: 'Dorsal e core', cats: ['Puxar', 'Core'] },
+      { foco: 'Corpo todo', cats: ['Pernas', 'Empurrar'] }
+    ],
+    saude: [
+      { foco: 'Quadríceps e posteriores', cats: ['Pernas'] },
+      { foco: 'Peitoral e ombro', cats: ['Empurrar'] },
+      { foco: 'Cardio', cats: ['Cardio'] },
+      { foco: 'Dorsal e bíceps', cats: ['Puxar'] },
+      { foco: 'Core e cardio', cats: ['Core', 'Cardio'] }
+    ]
+  };
+
+  const NOTA_OBJETIVO = {
+    massa: 'Aumente a carga ou as repetições quando o exercício ficar fácil. Descanse pelo menos um dia entre treinos do mesmo grupo.',
+    emagrecer: 'Mantenha um ritmo constante e faça o cardio no final do treino.',
+    saude: 'Treino equilibrado para a semana. Respeite o descanso, pare se sentir dor e alterne os dias como preferir.'
+  };
+
+  // ---------- Biblioteca de alimentação por objetivo ----------
+  // As porções e calorias de cada refeição são ajustadas proporcionalmente às metas calculadas.
+  const CARDAPIO_BASE = {
+    emagrecer: {
+      nota: 'Inclua proteínas e fibras em todas as refeições para controlar a fome. Beba água ao longo do dia, principalmente nos intervalos.',
+      refeicoes: [
+        {
+          nome: 'Café da manhã',
+          foco: 'Saciedade e proteína',
+          pctCal: 0.22,
+          pctProt: 0.25,
+          opcoes: p => [
+            {
+              n: 'Ovos mexidos com pão integral e fruta',
+              q: `${p.ovos} ovos + 1 fatia de pão integral + 1 porção de mamão ou maçã`,
+              d: 'Faça os ovos em frigideira antiaderente com um fio mínimo de azeite. Pode trocar o pão por 2 colheres de aveia.'
+            },
+            {
+              n: 'Iogurte natural com aveia, chia e claras',
+              q: `1 pote de iogurte natural desnatado + 2 colheres de aveia + 1 colher de chia + ${p.claras} claras cozidas`,
+              d: 'O iogurte com fibras segura a fome pela manhã. Se preferir, troque as claras por 1 fatia média de queijo minas.'
+            },
+            {
+              n: 'Crepioca recheada com frango ou ricota',
+              q: `${p.ovos} ovos + 1 colher de goma de tapioca + ${p.recheioProt} g de frango desfiado ou ricota`,
+              d: 'Bata os ovos com a tapioca e doure dos dois lados em fogo baixo.'
+            }
+          ]
+        },
+        {
+          nome: 'Almoço',
+          foco: 'Vegetais, fibras e proteína magra',
+          pctCal: 0.35,
+          pctProt: 0.35,
+          opcoes: p => [
+            {
+              n: 'Prato feito equilibrado com grelhado',
+              q: `${p.carneAlmoco} g de peito de frango ou peixe grelhado + ${p.arrozEmag} colheres de arroz + 1 concha pequena de feijão + salada à vontade`,
+              d: 'Comece o prato pela salada crua e legumes no vapor. Tempere com limão, ervas e 1 colher de chá de azeite.'
+            },
+            {
+              n: 'Carne magra com batata-doce e legumes',
+              q: `${p.carneAlmoco} g de patinho moído ou em tiras + ${p.tuberculoEmag} g de batata-doce cozida + brócolis e cenoura`,
+              d: 'Pode substituir a batata-doce por abóbora assada, mandioca ou inhame na mesma quantidade.'
+            },
+            {
+              n: 'Omelete assada com arroz, feijão e salada',
+              q: `${p.ovosAlmoco} ovos batidos com tomate e espinafre + ${p.arrozEmag} colheres de arroz + 1 concha pequena de feijão`,
+              d: 'Prática para dias corridos. Use cebola, orégano e cheiro-verde para dar sabor.'
+            }
+          ]
+        },
+        {
+          nome: 'Lanche da tarde',
+          foco: 'Controle da fome à tarde',
+          pctCal: 0.18,
+          pctProt: 0.15,
+          opcoes: p => [
+            {
+              n: 'Fruta fresca com castanhas e iogurte',
+              q: `1 fruta média como banana, pera ou maçã + ${p.castanhas} castanhas + 1 pote de iogurte natural`,
+              d: 'Evita chegar ao jantar com muita fome. Fácil de levar para a aula ou trabalho.'
+            },
+            {
+              n: 'Sanduíche natural de frango ou atum',
+              q: `2 fatias de pão integral + ${p.recheioProt} g de atum em água ou frango desfiado com cenoura ralada e alface`,
+              d: 'Use creme de ricota ou iogurte natural com mostarda no lugar da maionese comum.'
+            },
+            {
+              n: 'Vitamina leve de fruta com aveia',
+              q: `200 ml de leite desnatado + 1 colher de aveia + 1 porção de morango ou mamão`,
+              d: 'Bata tudo gelado sem açúcar. A própria fruta madura já adoça.'
+            }
+          ]
+        },
+        {
+          nome: 'Jantar',
+          foco: 'Refeição leve à noite',
+          pctCal: 0.25,
+          pctProt: 0.25,
+          opcoes: p => [
+            {
+              n: 'Filé grelhado com legumes e salada',
+              q: `${p.carneJantar} g de frango, tilápia ou carne magra + abobrinha, berinjela e vagem + folhas verdes`,
+              d: 'Reduzir o volume de carboidratos à noite ajuda no controle calórico e melhora o sono.'
+            },
+            {
+              n: 'Sopa caseira de legumes com frango desfiado',
+              q: `${p.carneJantar} g de peito de frango desfiado cozido com chuchu, cenoura, abóbora e couve`,
+              d: 'Cozinhe os legumes em pedaços para manter as fibras e evite misturar creme de leite.'
+            },
+            {
+              n: 'Omelete com queijo minas e salada',
+              q: `${p.ovos} ovos + ${p.recheioProt} g de queijo minas ou frango + salada de tomate, pepino e folhas`,
+              d: 'Fica pronta em cinco minutos após o treino ou estudo.'
+            }
+          ]
+        }
+      ]
+    },
+    massa: {
+      nota: 'Para ganhar massa muscular, divida bem as proteínas nas 5 refeições e mantenha os carboidratos, que garantem força para o treino.',
+      refeicoes: [
+        {
+          nome: 'Café da manhã',
+          foco: 'Energia e construção muscular',
+          pctCal: 0.22,
+          pctProt: 0.22,
+          opcoes: p => [
+            {
+              n: 'Ovos mexidos com pão, aveia e banana',
+              q: `${p.ovosMassa} ovos + 2 fatias de pão integral com queijo + 1 banana amassada com 2 colheres de aveia`,
+              d: 'Refeição completa com proteínas e carboidratos de digestão gradual.'
+            },
+            {
+              n: 'Panqueca de banana e aveia com pasta de amendoim',
+              q: `${p.ovosMassa} ovos batidos com 3 colheres de aveia e 1 banana + 1 colher de pasta de amendoim`,
+              d: 'Doure na frigideira em fogo baixo. Pode acompanhar 1 copo de 200 ml de leite.'
+            },
+            {
+              n: 'Cuscuz de milho com ovos e frango desfiado',
+              q: `${p.cuscuz} g de cuscuz cozido + ${p.ovos} ovos + ${p.recheioProt} g de frango desfiado ou queijo`,
+              d: 'Ótima fonte de energia para quem estuda ou treina cedo.'
+            }
+          ]
+        },
+        {
+          nome: 'Almoço',
+          foco: 'Base forte de energia e proteína',
+          pctCal: 0.30,
+          pctProt: 0.28,
+          opcoes: p => [
+            {
+              n: 'Arroz, feijão, carne magra ou frango e legumes',
+              q: `${p.carneMassa} g de peito de frango ou patinho + ${p.arrozMassa} colheres de arroz + 1 concha cheia de feijão + salada com azeite`,
+              d: 'Arroz e feijão juntos entregam aminoácidos importantes que completam a proteína da carne.'
+            },
+            {
+              n: 'Macarrão com carne moída magra',
+              q: `${p.massaCozida} g de macarrão cozido + ${p.carneMassa} g de patinho moído ao molho de tomate caseiro + brócolis`,
+              d: 'Boa alternativa para variar o arroz mantendo as calorias necessárias.'
+            },
+            {
+              n: 'Peixe ou frango assado com batata-doce e feijão',
+              q: `${p.carneMassa} g de filé de frango ou tilápia + ${p.tuberculoMassa} g de batata-doce ou mandioca + 1 concha de feijão + salada`,
+              d: 'Prefira beber água 30 minutos antes ou depois do almoço para não estufar.'
+            }
+          ]
+        },
+        {
+          nome: 'Lanche e pré-treino',
+          foco: 'Força para o treino',
+          pctCal: 0.18,
+          pctProt: 0.18,
+          opcoes: p => [
+            {
+              n: 'Sanduíche de frango ou atum com fruta',
+              q: `2 fatias de pão integral + ${p.recheioMassa} g de frango desfiado ou atum + 1 banana ou maçã`,
+              d: 'Coma cerca de 1 hora antes do treino para ter energia do início ao fim.'
+            },
+            {
+              n: 'Vitamina de leite, aveia, banana e amendoim',
+              q: `250 ml de leite + 1 banana + 3 colheres de aveia + 1 colher de pasta de amendoim + ${p.claras} claras cozidas à parte`,
+              d: 'Se usar whey protein, pode bater 1 medidor na vitamina no lugar das claras.'
+            },
+            {
+              n: 'Tapioca recheada com carne ou frango e queijo',
+              q: `3 colheres de goma de tapioca + ${p.recheioMassa} g de frango ou carne desfiada + 1 fatia de queijo minas`,
+              d: 'Digere rápido e não pesa no estômago antes de treinar.'
+            }
+          ]
+        },
+        {
+          nome: 'Jantar',
+          foco: 'Recuperação pós-treino',
+          pctCal: 0.20,
+          pctProt: 0.22,
+          opcoes: p => [
+            {
+              n: 'Frango ou carne grelhada com batata-doce ou arroz',
+              q: `${p.carneAlmoco} g de proteína grelhada + ${p.tuberculoMassa} g de batata-doce ou ${p.arrozEmag + 1} colheres de arroz + legumes`,
+              d: 'Repõe a energia gasta no treino e fornece matéria-prima para o músculo crescer.'
+            },
+            {
+              n: 'Omelete reforçada com arroz, feijão e salada',
+              q: `${p.ovosMassa} ovos + ${p.recheioProt} g de frango ou queijo + ${p.arrozEmag + 1} colheres de arroz + 1 concha de feijão`,
+              d: 'Rápida de fazer e rica em nutrientes essenciais.'
+            },
+            {
+              n: 'Purê de mandioca ou abóbora com carne moída magra',
+              q: `${p.tuberculoMassa} g de purê de mandioca ou cabotiá + ${p.carneAlmoco} g de patinho moído refogado + salada verde`,
+              d: 'Amasse bem a mandioca cozida com um fio de azeite e alho.'
+            }
+          ]
+        },
+        {
+          nome: 'Ceia',
+          foco: 'Recuperação durante o sono',
+          pctCal: 0.10,
+          pctProt: 0.10,
+          opcoes: p => [
+            {
+              n: 'Iogurte natural com castanhas ou amendoim',
+              q: `1 pote de iogurte natural integral + ${p.castanhas + 2} castanhas ou 1 colher de pasta de amendoim`,
+              d: 'Mantém o corpo abastecido com proteínas e gorduras boas durante a noite.'
+            },
+            {
+              n: 'Ovos cozidos ou mexidos com abacate',
+              q: `${p.ovos} ovos + 2 colheres de sopa de abacate amassado`,
+              d: 'Combinação leve de proteína e gordura boa antes de dormir.'
+            }
+          ]
+        }
+      ]
+    },
+    saude: {
+      nota: 'Monte pratos coloridos e priorize alimentos frescos. Essa regularidade melhora a disposição na aula, no treino e no sono.',
+      refeicoes: [
+        {
+          nome: 'Café da manhã',
+          foco: 'Disposição para começar o dia',
+          pctCal: 0.25,
+          pctProt: 0.24,
+          opcoes: p => [
+            {
+              n: 'Pão integral com ovos ou queijo minas e fruta',
+              q: `2 fatias de pão integral + ${p.ovos} ovos mexidos ou 2 fatias de queijo minas + 1 fatia de mamão com aveia`,
+              d: 'Boa mistura de fibras, proteínas e energia estável para a manhã.'
+            },
+            {
+              n: 'Iogurte natural com fruta picada, aveia e sementes',
+              q: `1 pote de iogurte natural + 1 banana ou maçã picada + 2 colheres de aveia + 1 colher de chia ou linhaça`,
+              d: 'Ajuda o funcionamento do intestino. Polvilhe canela a gosto.'
+            },
+            {
+              n: 'Tapioca com chia, ovos mexidos e fruta cítrica',
+              q: `2 colheres de tapioca com chia + ${p.ovos} ovos mexidos com tomate e orégano + 1 laranja ou mexerica`,
+              d: 'A chia reduz a velocidade de absorção da tapioca e prolonga a saciedade.'
+            }
+          ]
+        },
+        {
+          nome: 'Almoço',
+          foco: 'Nutrição completa e equilíbrio',
+          pctCal: 0.35,
+          pctProt: 0.34,
+          opcoes: p => [
+            {
+              n: 'Arroz, feijão, grelhado e metade do prato de vegetais',
+              q: `${p.carneAlmoco} g de frango, peixe ou carne magra + ${p.arrozSaude} colheres de arroz + 1 concha de feijão + salada e legumes`,
+              d: 'Coloque pelo menos três cores diferentes de vegetais no prato, como folhas verdes, cenoura e tomate.'
+            },
+            {
+              n: 'Peixe assado ou grelhado com purê e legumes',
+              q: `${p.carneAlmoco} g de filé de peixe + ${p.tuberculoSaude} g de purê de batata ou mandioquinha + brócolis e abobrinha`,
+              d: 'Comer peixe duas vezes na semana garante boas gorduras para o cérebro e o coração.'
+            },
+            {
+              n: 'Frango em cubos com lentilha ou grão-de-bico e arroz',
+              q: `${p.carneAlmoco} g de peito de frango + ${p.arrozSaude} colheres de arroz integral + 1 concha de lentilha ou grão-de-bico + salada`,
+              d: 'Alternar o feijão com lentilha ou grão-de-bico amplia as vitaminas e minerais da semana.'
+            }
+          ]
+        },
+        {
+          nome: 'Lanche da tarde',
+          foco: 'Energia estável à tarde',
+          pctCal: 0.15,
+          pctProt: 0.16,
+          opcoes: p => [
+            {
+              n: 'Fruta da estação com castanhas e iogurte',
+              q: `1 fruta fresca + ${p.castanhas} castanhas ou nozes + 1 pote de iogurte natural`,
+              d: 'Lanche rápido que não exige preparo e cabe fácil na mochila.'
+            },
+            {
+              n: 'Pão integral com creme de ricota e ovos',
+              q: `2 fatias de pão integral + 2 colheres de creme de ricota com ervas + ${p.ovos} ovos cozidos`,
+              d: 'Sustenta bem no meio da tarde e mantém a concentração nos estudos.'
+            },
+            {
+              n: 'Vitamina de abacate ou banana com aveia',
+              q: `200 ml de leite + 2 colheres de abacate ou 1 banana + 1 colher de aveia`,
+              d: 'Bata na hora sem açúcar refinado.'
+            }
+          ]
+        },
+        {
+          nome: 'Jantar',
+          foco: 'Leveza e bom descanso',
+          pctCal: 0.25,
+          pctProt: 0.26,
+          opcoes: p => [
+            {
+              n: 'Grelhado leve com raízes cozidas e legumes',
+              q: `${p.carneJantar} g de frango ou peixe + ${p.tuberculoEmag} g de batata-doce ou inhame + legumes no vapor com azeite`,
+              d: 'Tente jantar até duas horas antes de deitar para dormir melhor.'
+            },
+            {
+              n: 'Omelete ou crepioca de legumes com salada',
+              q: `${p.ovos} ovos + 1 colher de tapioca ou aveia + recheio de queijo minas, tomate, espinafre e cenoura`,
+              d: 'Prato leve, completo e rápido de preparar.'
+            },
+            {
+              n: 'Caldo caseiro de legumes ou feijão com carne desfiada',
+              q: `1 prato fundo de caldo de abóbora ou feijão + ${p.carneJantar} g de frango ou patinho desfiado + couve picada`,
+              d: 'Boa opção para noites frescas, sem o excesso de sal das sopas de pacote.'
+            }
+          ]
+        }
+      ]
+    }
+  };
+
+  function calcularPorcoesCardapio(metas) {
+    // Escala as quantidades das refeições conforme a meta de calorias e proteínas do usuário
+    const cal = metas ? metas.calorias : 2000;
+    const prot = metas ? metas.proteinas : 120;
+    const fatorP = Math.min(Math.max(prot / 120, 0.75), 1.65);
+    const fatorC = Math.min(Math.max(cal / 2000, 0.75), 1.7);
+    const arred5 = v => Math.round(v / 5) * 5;
+    const arred10 = v => Math.round(v / 10) * 10;
+
+    return {
+      ovos: prot >= 145 ? 3 : 2,
+      ovosMassa: prot >= 165 ? 4 : 3,
+      ovosAlmoco: prot >= 140 ? 4 : 3,
+      claras: prot >= 140 ? 3 : 2,
+      recheioProt: arred5(50 * fatorP),
+      recheioMassa: arred5(75 * fatorP),
+      carneAlmoco: arred10(130 * fatorP),
+      carneJantar: arred10(120 * fatorP),
+      carneMassa: arred10(155 * fatorP),
+      arrozEmag: Math.max(2, Math.round(3 * fatorC)),
+      arrozSaude: Math.max(3, Math.round(4 * fatorC)),
+      arrozMassa: Math.max(4, Math.round(6 * fatorC)),
+      tuberculoEmag: arred10(100 * fatorC),
+      tuberculoSaude: arred10(130 * fatorC),
+      tuberculoMassa: arred10(180 * fatorC),
+      massaCozida: arred10(170 * fatorC),
+      cuscuz: arred10(130 * fatorC),
+      castanhas: cal >= 2200 ? 6 : 4
+    };
+  }
+
+  function montarAlimentacao(r, metas) {
+    const base = CARDAPIO_BASE[r.obj] || CARDAPIO_BASE.saude;
+    const porcoes = calcularPorcoesCardapio(metas);
+    const calTotal = metas ? metas.calorias : 2000;
+    const protTotal = metas ? metas.proteinas : 120;
+
+    const refeicoes = base.refeicoes.map(ref => {
+      const calRef = Math.round((calTotal * ref.pctCal) / 10) * 10;
+      const protRef = Math.round(protTotal * ref.pctProt);
+      return {
+        nome: ref.nome,
+        foco: ref.foco,
+        calRef,
+        protRef,
+        opcoes: ref.opcoes(porcoes)
+      };
+    });
+
+    return { nota: base.nota, refeicoes };
+  }
+
+  function montarTreino(r) {
+    const indices = r.exp === 'media' ? [1, 2] : [0, 1];
+    const lib = BIBLIOTECA[r.onde];
+    return DIVISAO[r.obj].map(dia => {
+      const itens = [];
+      if (dia.cats.length === 1) {
+        lib[dia.cats[0]].forEach(it => itens.push(it));
+      } else {
+        dia.cats.forEach(c => indices.forEach(i => itens.push(lib[c][i])));
+      }
+      return { foco: dia.foco, itens };
+    });
+  }
+
+  function desenharTreino() {
+    const area = $('#areaTreino');
+    const r = ler('respostas', null);
+    const imcSalvo = ler('imc', null);
+
+    if (!r || !imcSalvo) {
+      area.innerHTML = `
+        <div class="cartao">
+          <div class="vazio">Para montar seu treino e calcular sua água, calorias, proteínas e refeições, informe primeiro seu peso e sua altura na aba IMC.</div>
+          <div style="margin-top:8px;"><button type="button" class="btn azul" id="btnIrIMC">Informar peso e altura</button></div>
+        </div>`;
+      $('#btnIrIMC').addEventListener('click', () => mostrar('imc'));
+      return;
+    }
+
+    const nivel = r.exp === 'media' ? 'Intermediário' : 'Iniciante';
+    const plano = montarTreino(r);
+    const metas = calcularMetasNutricionais(imcSalvo, r);
+    const dieta = montarAlimentacao(r, metas);
+    const feitos = ler('treinosFeitos', {});
+    const totalFeitos = plano.filter((_, i) => Boolean(feitos[i])).length;
+
+    const detalheCal = {
+      emagrecer: 'Redução leve para perder gordura mantendo a disposição',
+      massa: 'Energia extra para sustentar o treino e ganhar músculos',
+      saude: 'Quantidade equilibrada para manter o peso e o vigor'
+    }[r.obj];
+
+    area.innerHTML = `
+      <div class="cartao">
+        <h3 class="titulo-bloco">Tabela de metas diárias</h3>
+        <div class="chips">
+          <span>Peso: <b>${fmt(imcSalvo.peso)} kg</b></span>
+          <span>Altura: <b>${imcSalvo.altura} cm</b></span>
+          <span>IMC: <b>${fmt(imcSalvo.imc)}</b></span>
+          <span>Objetivo: <b>${OBJETIVOS[r.obj]}</b></span>
+        </div>
+        <div class="tabela-wrap">
+          <table class="treino" id="tabelaMetas">
+            <thead><tr><th>Meta do dia</th><th>Quantidade recomendada</th><th>Como funciona no seu perfil</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="meta-nome">Água por dia</td>
+                <td class="meta-valor">${fmt(metas.aguaLitros)} L</td>
+                <td>Equivale a ${metas.copos250} copos de 250 ml distribuídos ao longo do dia</td>
+              </tr>
+              <tr>
+                <td class="meta-nome">Calorias diárias</td>
+                <td class="meta-valor">${metas.calorias} kcal</td>
+                <td>${detalheCal}</td>
+              </tr>
+              <tr>
+                <td class="meta-nome">Proteínas por dia</td>
+                <td class="meta-valor verde">${metas.proteinas} g</td>
+                <td>Cerca de ${fmt(metas.fatorProt)} g por quilo de referência para o seu perfil</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h3 class="titulo-bloco">Tabela de treinos sugeridos</h3>
+        <div class="chips">
+          <span>Objetivo: <b>${OBJETIVOS[r.obj]}</b></span>
+          <span>Nível: <b>${nivel}</b></span>
+          <span>Local: <b>${LOCAIS[r.onde]}</b></span>
+          <span>Concluídos na semana: <b>${totalFeitos} de ${plano.length}</b></span>
+        </div>
+        <div class="tabela-wrap">
+          <table class="treino">
+            <thead><tr><th>Dia</th><th>Foco</th><th>Exercícios e séries</th></tr></thead>
+            <tbody>
+              ${plano.map((dia, i) => {
+                const ok = Boolean(feitos[i]);
+                return `
+                <tr class="${ok ? 'dia-concluido' : ''}">
+                  <td class="dia">
+                    <div>Dia ${i + 1}</div>
+                    <button type="button" class="dia-check ${ok ? 'feito' : ''}" data-dia="${i}" aria-pressed="${ok}">${ok ? 'Feito ✓' : 'Marcar feito'}</button>
+                  </td>
+                  <td class="foco">${dia.foco}</td>
+                  <td class="celula-lista">
+                    <ul>
+                      ${dia.itens.map(it => `
+                        <li>
+                          <strong>${it.n}</strong><span class="series">${it.s}</span>
+                          <details><summary>Como fazer</summary><p>${it.d}</p></details>
+                        </li>`).join('')}
+                    </ul>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="nota-treino">${NOTA_OBJETIVO[r.obj]}</p>
+        ${totalFeitos > 0 ? '<div class="linha linha-acoes-print" style="margin-top:12px;"><button type="button" class="btn contorno pequeno" id="btnReiniciarSemana">Reiniciar semana</button></div>' : ''}
+      </div>
+
+      <div class="cartao">
+        <h3 class="titulo-bloco">Tabela de alimentação sugerida</h3>
+        <div class="chips">
+          <span>Objetivo: <b>${OBJETIVOS[r.obj]}</b></span>
+          <span>Peso: <b>${fmt(imcSalvo.peso)} kg</b></span>
+          <span>Altura: <b>${imcSalvo.altura} cm</b></span>
+        </div>
+        <div class="tabela-wrap">
+          <table class="treino" id="tabelaAlimentacao">
+            <thead><tr><th>Refeição</th><th>Meta da refeição</th><th>Opções de prato — escolha 1 opção</th></tr></thead>
+            <tbody>
+              ${dieta.refeicoes.map(ref => `
+                <tr>
+                  <td class="refeicao">${ref.nome}</td>
+                  <td class="meta-ref">
+                    ${ref.calRef} kcal e ${ref.protRef} g de proteína
+                    <span>${ref.foco}</span>
+                  </td>
+                  <td class="celula-lista">
+                    <ul>
+                      ${ref.opcoes.map((op, idx) => `
+                        <li>
+                          <strong>Opção ${idx + 1}: ${op.n}</strong><span class="series">${op.q}</span>
+                          <details><summary>Dica de preparo e substituição</summary><p>${op.d}</p></details>
+                        </li>`).join('')}
+                    </ul>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="nota-treino">${dieta.nota}</p>
+        <div class="linha linha-acoes-print" style="margin-top:16px;">
+          <button type="button" class="btn azul pequeno" id="btnImprimir">Imprimir ou salvar em PDF</button>
+          <button type="button" class="btn contorno pequeno" id="btnMudar">Mudar peso, altura ou respostas</button>
+        </div>
+      </div>`;
+    $$('.dia-check').forEach(btn => btn.addEventListener('click', () => {
+      const idx = btn.dataset.dia;
+      const atual = ler('treinosFeitos', {});
+      atual[idx] = !atual[idx];
+      gravar('treinosFeitos', atual);
+      desenharTreino();
+    }));
+    const btnReiniciar = $('#btnReiniciarSemana');
+    if (btnReiniciar) {
+      btnReiniciar.addEventListener('click', () => {
+        gravar('treinosFeitos', {});
+        desenharTreino();
+      });
+    }
+    $('#btnImprimir').addEventListener('click', () => window.print());
+    $('#btnMudar').addEventListener('click', () => mostrar('imc'));
+  }
+
+  // ---------- Inicialização ----------
+  (() => {
+    const s = ler('imc', null);
+    if (s) {
+      $('#imcPeso').value = s.peso;
+      $('#imcAltura').value = s.altura;
+      mostrarResultadoIMC(s.imc);
+    }
+    const r = ler('respostas', null) || (s ? sugestaoPorIMC(s.imc) : null);
+    if (r) {
+      if (r.exp) $('#resExp').value = r.exp;
+      if (r.obj) $('#resObj').value = r.obj;
+      if (r.onde) $('#resOnde').value = r.onde;
+      salvarRespostas();
+    }
+    atualizarResumo();
+  })();
+})();
+</script>
+</body>
+</html>
