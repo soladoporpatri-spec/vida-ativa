@@ -515,35 +515,10 @@
     }
     table.treino td.meta-valor.verde { color: var(--verde-salvia); }
     table.treino td.dia {
-      width: 126px;
+      width: 96px;
       font-weight: 800;
       color: var(--verde-salvia);
       font-size: 18px;
-    }
-    .dia-check {
-      margin-top: 10px;
-      min-height: 44px;
-      width: 100%;
-      padding: 6px 10px;
-      border: 1.5px solid var(--borda-forte);
-      border-radius: 8px;
-      background: var(--superficie);
-      color: var(--tinta-media);
-      font: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .dia-check.feito {
-      background: var(--verde-tinta);
-      color: var(--verde-escuro);
-      border-color: var(--verde-salvia);
-    }
-    table.treino tr.dia-concluido td {
-      background: #F1F8F4;
     }
     table.treino td.refeicao {
       width: 172px;
@@ -679,7 +654,6 @@
     }
     aside,
     .btn,
-    .dia-check,
     .mudar-linha,
     .acoes-imc,
     .linha-acoes-print {
@@ -932,7 +906,7 @@
     atualizarResumo();
   }
   function limparDados() {
-    ['imc', 'respostas', 'treinosFeitos'].forEach(k => {
+    ['imc', 'respostas'].forEach(k => {
       delete memoria[k];
       try { localStorage.removeItem('vidaativa.' + k); } catch (e) { /* bloqueado */ }
     });
@@ -1532,8 +1506,6 @@
     const plano = montarTreino(r);
     const metas = calcularMetasNutricionais(imcSalvo, r);
     const dieta = montarAlimentacao(r, metas);
-    const feitos = ler('treinosFeitos', {});
-    const totalFeitos = plano.filter((_, i) => Boolean(feitos[i])).length;
 
     const detalheCal = {
       emagrecer: 'Redução leve para perder gordura mantendo a disposição',
@@ -1580,20 +1552,14 @@
           <span>Objetivo: <b>${OBJETIVOS[r.obj]}</b></span>
           <span>Nível: <b>${nivel}</b></span>
           <span>Local: <b>${LOCAIS[r.onde]}</b></span>
-          <span>Concluídos na semana: <b>${totalFeitos} de ${plano.length}</b></span>
         </div>
         <div class="tabela-wrap">
           <table class="treino">
             <thead><tr><th>Dia</th><th>Foco</th><th>Exercícios e séries</th></tr></thead>
             <tbody>
-              ${plano.map((dia, i) => {
-                const ok = Boolean(feitos[i]);
-                return `
-                <tr class="${ok ? 'dia-concluido' : ''}">
-                  <td class="dia">
-                    <div>Dia ${i + 1}</div>
-                    <button type="button" class="dia-check ${ok ? 'feito' : ''}" data-dia="${i}" aria-pressed="${ok}">${ok ? 'Feito ✓' : 'Marcar feito'}</button>
-                  </td>
+              ${plano.map((dia, i) => `
+                <tr>
+                  <td class="dia">Dia ${i + 1}</td>
                   <td class="foco">${dia.foco}</td>
                   <td class="celula-lista">
                     <ul>
@@ -1604,13 +1570,11 @@
                         </li>`).join('')}
                     </ul>
                   </td>
-                </tr>`;
-              }).join('')}
+                </tr>`).join('')}
             </tbody>
           </table>
         </div>
         <p class="nota-treino">${NOTA_OBJETIVO[r.obj]}</p>
-        ${totalFeitos > 0 ? '<div class="linha linha-acoes-print" style="margin-top:12px;"><button type="button" class="btn contorno pequeno" id="btnReiniciarSemana">Reiniciar semana</button></div>' : ''}
       </div>
 
       <div class="cartao">
@@ -1650,20 +1614,6 @@
           <button type="button" class="btn contorno pequeno" id="btnMudar">Mudar peso, altura ou respostas</button>
         </div>
       </div>`;
-    $$('.dia-check').forEach(btn => btn.addEventListener('click', () => {
-      const idx = btn.dataset.dia;
-      const atual = ler('treinosFeitos', {});
-      atual[idx] = !atual[idx];
-      gravar('treinosFeitos', atual);
-      desenharTreino();
-    }));
-    const btnReiniciar = $('#btnReiniciarSemana');
-    if (btnReiniciar) {
-      btnReiniciar.addEventListener('click', () => {
-        gravar('treinosFeitos', {});
-        desenharTreino();
-      });
-    }
     $('#btnImprimir').addEventListener('click', () => window.print());
     $('#btnMudar').addEventListener('click', () => mostrar('imc'));
   }
